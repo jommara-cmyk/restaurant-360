@@ -1,5 +1,6 @@
 [build]
   publish = "."
+  ignore = "exit 0"  # hosting moved to Cloudflare Pages; skip Netlify builds
 
 [[headers]]
   for = "/img/*"
