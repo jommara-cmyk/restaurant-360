@@ -99,7 +99,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pc .no{position:absolute;top:16px;inset-inline-start:16px;font:700 13px var(--d);background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:5px 11px;border-radius:999px}
 .pc .bt{position:absolute;inset:auto 18px 18px;display:flex;align-items:flex-end;gap:10px}
 .pc h3{font:800 30px/1 var(--d);flex:1}
-.pc h3 small{display:block;font:500 12.5px/1.3 var(--b);opacity:.75;margin-top:6px}
+.pc h3 small{display:block;font:600 14px/1.3 var(--b);opacity:.85;margin-top:8px}
 .prog{height:3px;margin:18px 20px 0;background:var(--line);border-radius:3px;overflow:hidden}
 .prog i{display:block;height:100%;width:20%;background:var(--ink);border-radius:3px;transform-origin:right;transition:width .2s}
 
@@ -152,6 +152,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .row .add{width:44px;height:44px;background:var(--ink);color:#fff}
 .row .qty{background:var(--ink);height:44px}.row .qty .num{color:#fff}
 .pr{font:600 13px var(--b);color:var(--mut)}
+.pr.ok{color:var(--ink);font:700 15px var(--d)}
+.row.nt{padding:16px 0}.row.nt b{font-size:18px}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.op{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;padding-inline-start:14px}
+.op>span:first-child{font:600 13px var(--b);display:flex;gap:6px;align-items:baseline}
+.op b{font:700 15px var(--d)}
+.op .add{width:36px;height:36px;background:var(--ink);color:#fff}.op .add svg{width:18px;height:18px}
+.op .qty{height:36px;background:var(--ink);padding:3px}.op .qty button{width:30px;height:30px;font-size:17px}.op .qty .num{color:#fff;min-width:18px}
+.dops .ops{flex-direction:column}.dops .op{justify-content:space-between;padding-block:6px}.dops .pr{margin-top:10px}
+.ph0{width:58px;height:58px;border-radius:14px;background:var(--br);color:#fff;display:grid;place-items:center;font:800 16px var(--d);flex:none}
+.fly .ph0{width:100%;height:100%;border-radius:0}
+.pnote{font-size:12px;color:var(--mut);margin-top:4px}
 
 /* feature band */
 .band{position:relative;margin:70px 12px 0;border-radius:32px;overflow:hidden;height:min(118vw,640px);color:#fff;isolation:isolate;background:var(--ink)}
@@ -354,11 +366,12 @@ form input:focus,form select:focus,form textarea:focus{outline:none;border-color
 
 <div class="bar" id="bar"><span class="bg2"><svg class="i"><use href="#bag"/></svg><b id="bn" class="num">0</b></span><div class="t"><b id="bc"></b><small id="bs"></small></div><button class="btn b-br" id="openCart" type="button">إكمال الطلب</button></div>
 
+<div class="ov" id="det" role="dialog" aria-modal="true" aria-labelledby="dn"><div class="pn" id="detp"></div></div>
 <div class="ov" id="cart" role="dialog" aria-modal="true" aria-labelledby="ctt">
  <div class="pn">
   <div class="grab"></div>
   <div class="pt"><h2 id="ctt">طلبك</h2><button class="x" data-close aria-label="إغلاق">×</button></div>
-  <div id="lines"></div><div class="tot" id="tot"></div>
+  <div id="lines"></div><div class="tot" id="tot"></div><p class="pnote" id="pnote"></p>
   <form id="form" novalidate>
    <div class="seg" role="group" aria-label="نوع الطلب"><button type="button" data-t="d" aria-pressed="true">توصيل</button><button type="button" data-t="p" aria-pressed="false">استلام من الفرع</button></div>
    <label for="nm">الاسم</label><input id="nm" autocomplete="name">
