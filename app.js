@@ -50,7 +50,7 @@ rail.addEventListener("scroll",()=>requestAnimationFrame(railFx),{passive:true})
 /* sticky rizo story */
 const ST=S.story,stI=ST.ids.map(get);
 $("#stT").textContent=ST.title;
-$("#stF2").insertAdjacentHTML("afterbegin",stI.map((i,n)=>`<img ${src(i)} alt="${esc(i.n)}" ${n?'loading="lazy"':""}>`).join(""));
+$("#stF2").insertAdjacentHTML("afterbegin",stI.map((i,n)=>`<img ${src(i)} alt="${esc(i.n)}" data-e="${i.e||"0.5,0.55,0.4"}" ${n?'loading="lazy"':""}>`).join(""));
 $("#stD").innerHTML=stI.map(()=>"<i></i>").join("");
 let stCur=-1;
 function stSet(n){
@@ -159,7 +159,7 @@ $$("[data-count]").forEach(el=>cio.observe(el));
 /* scroll: header state, hero + band parallax, story */
 const hd=$("#hd"),hb=$("#heroBg"),bi=$("#bandIm"),band=$("#band");let tick=0;
 function onScroll(){tick=0;const y=scrollY;hd.classList.toggle("s",y>40);
- if(!RM){if(y<innerHeight*1.2)hb.style.transform=`translateY(${y*.35}px)`;const r=band.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height/2-innerHeight/2)/innerHeight;bi.style.transform=`translateY(${p*-12}%)`}}
+ if(!RM){if(y<innerHeight*1.2&&innerWidth<760)hb.style.transform=`translateY(${y*.35}px)`;const r=band.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height/2-innerHeight/2)/innerHeight;bi.style.transform=`translateY(${p*-12}%)`}}
  storyFx()}
 addEventListener("scroll",()=>{if(!tick){tick=1;requestAnimationFrame(onScroll)}},{passive:true});
 onScroll();render();
