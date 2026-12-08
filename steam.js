@@ -50,7 +50,7 @@
       if (!on) return;
       const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
       const E = emitters();
-      acc += dt * 40; while (acc > 1) { spawn(E); acc--; }
+      acc += dt * 46; while (acc > 1) { spawn(E); acc--; }
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
       g.globalCompositeOperation = "screen";
       for (let i = P.length - 1; i >= 0; i--) {
@@ -59,7 +59,7 @@
         const k = p.life / p.max;
         p.x += (p.vx + Math.sin(p.ph + p.life * 1.6) * p.sw) * dt; p.y += p.vy * dt; p.vy *= .996;
         const rad = p.r + p.gr * k;
-        g.globalAlpha = Math.sin(Math.PI * Math.min(1, k * 1.1)) * .17 * strength * (1 - k * .3);
+        g.globalAlpha = Math.sin(Math.PI * Math.min(1, k * 1.1)) * .2 * strength * (1 - k * .3);
         g.save(); g.translate(p.x, p.y); g.rotate(Math.sin(p.rot + p.life * .6) * .35); g.scale(.8, 1.9);
         g.drawImage(sprite, -rad, -rad, rad * 2, rad * 2); g.restore();
       }

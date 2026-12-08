@@ -35,34 +35,6 @@ const price=i=>`<span class="pr${i.p||i.opts?" ok":""}">${from(i)}</span>`;
 const ctlI=(i,cls="")=>i.opts?`<button type="button" class="add ${cls}" data-d="${i.id}" aria-label="اختار ${esc(i.n)}"><svg><use href="#plus"/></svg></button>`:`<span data-q="${i.id}">${ctl(i.id,cls)}</span>`;
 const opts=i=>`<div class="ops">${i.opts.map((o,k)=>`<div class="op"><span>${esc(o.n)}<b class="num">${o.p.toLocaleString("en")}</b></span><span data-q="${i.id}~${k}">${ctl(i.id+"~"+k)}</span></div>`).join("")}</div>`;
 
-/* hero reel: cinematic slides + kinetic word + tilt */
-const RL=S.reel||[],RD=5200;let rCur=-1,rT=0,rVis=true;
-$("#slides").innerHTML=RL.map((r,n)=>`<img src="${ph(r.img)}" style="object-position:${r.pos||"50% 50%"}" alt="${esc((get(r.id)||{}).n||"")}" ${r.e?`data-e="${r.e}"`:""} ${n?'loading="lazy"':'fetchpriority="high"'} width="1080" height="1348">`).join("");
-$("#segs").innerHTML=RL.map(()=>"<i></i>").join("");
-document.documentElement.style.setProperty("--rdur",RD+"ms");
-function reel(n){
- n=(n+RL.length)%RL.length;const prev=rCur;rCur=n;const r=RL[n],it=get(r.id);
- $$("#slides img").forEach((im,k)=>{im.classList.toggle("on",k===n);im.classList.toggle("out",k===prev&&k!==n);if(k===n){im.style.animation="none";void im.offsetWidth;im.style.animation=""}});
- $$("#segs i").forEach((s,k)=>{s.className=k<n?"done":k===n?"on":"";if(k===n){void s.offsetWidth}});
- const kw=$("#kw"),put=()=>{kw.classList.remove("out");kw.innerHTML=`<span>${esc(r.w)}</span>`};
- if(prev<0)put();else{kw.classList.add("out");setTimeout(put,380)}
- const ch=$("#rChip");ch.dataset.d=r.id;ch.innerHTML=`${esc(it.n)} <b class="num">${it.p||it.opts?from(it).replace(" "+S.currency,"").replace("من ",""):""}</b>${it.p||it.opts?`<small>${S.currency}</small>`:""}`;ch.classList.remove("chg");void ch.offsetWidth;if(prev>=0)ch.classList.add("chg");
- clearTimeout(rT);if(rVis&&!RM)rT=setTimeout(()=>reel(rCur+1),RD);
-}
-reel(0);
-new IntersectionObserver(es=>{rVis=es[0].isIntersecting;$(".hero").classList.toggle("pause",!rVis);clearTimeout(rT);if(rVis&&!RM)rT=setTimeout(()=>reel(rCur+1),RD)},{threshold:.2}).observe($("#heroBg"));
-{const hp=$("#heroBg");let x0=null,y0=0;
- hp.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
- hp.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))reel(rCur+(dx>0?1:-1))});
- hp.addEventListener("click",e=>{if(e.target.closest(".tag"))return;const r=hp.getBoundingClientRect();reel(rCur+((e.clientX-r.left)<r.width/2?1:-1))});}
-/* tilt: follows the phone's tilt (gyroscope) or the finger/mouse, with a moving light */
-if(!RM){const tl=$("#tilt"),gl=$("#glare");let tx=0,ty=0,cx=0,cy=0,run=0;
- const set=(x,y)=>{tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));if(!run){run=1;requestAnimationFrame(loop)}};
- function loop(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;tl.style.transform=`rotateY(${cx*7}deg) rotateX(${-cy*6}deg) translateZ(0)`;gl.style.setProperty("--gx",(50+cx*35)+"%");gl.style.setProperty("--gy",(35+cy*30)+"%");if(Math.abs(tx-cx)+Math.abs(ty-cy)>.002)requestAnimationFrame(loop);else run=0}
- addEventListener("deviceorientation",e=>{if(e.gamma==null)return;set(e.gamma/25,(e.beta-45)/25)},{passive:true});
- $(".hero").addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.pressure>0){const r=e.currentTarget.getBoundingClientRect();set((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)}});
- $(".hero").addEventListener("pointerleave",()=>set(0,0));}
-
 /* best-sellers rail */
 const top=S.items.filter(i=>i.top);
 $("#rail").innerHTML=top.map((i,n)=>`<article class="pc" data-d="${i.id}" role="button" tabindex="0" aria-label="${esc(i.n)}"><div class="im"><img ${src(i,"m")} alt="" loading="lazy"></div><span class="no num">${String(n+1).padStart(2,"0")}</span><div class="bt"><h3>${esc(i.n)}<small>${from(i)}</small></h3>${ctlI(i)}</div></article>`).join("");
@@ -201,7 +173,7 @@ $$("[data-count]").forEach(el=>cio.observe(el));
 /* scroll: header state, hero + band parallax, story */
 const hd=$("#hd"),hb=$("#heroBg"),htx=$(".htx"),bn3=$(".bgnum"),bi=$("#bandIm"),band=$("#band");let tick=0;
 function onScroll(){tick=0;const y=scrollY;hd.classList.toggle("s",y>40);
- if(!RM){if(y<innerHeight*1.4){if(hb.getAnimations().every(x=>x.playState!=="running")){hb.style.transform=`scale(${1+y*.00045})`;hb.style.transformOrigin="50% 30%"}htx.style.transform=`translateY(${y*-.35}px)`;htx.style.opacity=Math.max(0,1-y/(innerHeight*.45));bn3.style.translate=`0 ${y*.3}px`;bn3.style.rotate=`${y*-.012}deg`}const r=band.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height/2-innerHeight/2)/innerHeight;bi.style.transform=`translateY(${p*-12}%)`}}
+ if(!RM){if(y<innerHeight*1.4){htx.style.transform=`translateY(${y*-.35}px)`;htx.style.opacity=Math.max(0,1-y/(innerHeight*.45));bn3.style.translate=`0 ${y*.3}px`;bn3.style.rotate=`${y*-.012}deg`}const r=band.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height/2-innerHeight/2)/innerHeight;bi.style.transform=`translateY(${p*-12}%)`}}
 }
 addEventListener("scroll",()=>{if(!tick){tick=1;requestAnimationFrame(onScroll)}},{passive:true});
 onScroll();render();

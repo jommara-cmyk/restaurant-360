@@ -62,7 +62,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bgnum{position:absolute;z-index:0;top:30%;left:50%;transform:translateX(-50%);font:800 clamp(220px,78vw,640px)/.8 var(--d);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.16);pointer-events:none;white-space:nowrap;opacity:0;animation:fade3 1.6s var(--ease) .4s forwards}
 @keyframes fade3{to{opacity:1}}
 .hph{position:relative;z-index:1;margin:-56px -16px 0;aspect-ratio:1080/1348;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 20%);mask-image:linear-gradient(180deg,transparent 0%,#000 20%)}
-.hph{perspective:900px}
+.hph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
 .slides{position:absolute;inset:0;overflow:hidden}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
@@ -87,8 +87,9 @@ button.tag{cursor:pointer;border:0;font:600 13px/1 var(--b)}
 .segs i.done::after{transform:none}
 .segs i.on::after{animation:fill var(--rdur,5s) linear forwards}
 .hero.pause .segs i.on::after{animation-play-state:paused}
-.hph::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(0deg,rgba(22,17,13,.82),rgba(22,17,13,0));pointer-events:none}
-.hero .hbot{margin-top:-168px;padding-bottom:24px;z-index:3}
+.hph::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(0deg,rgba(22,17,13,.82),rgba(22,17,13,0));pointer-events:none}
+.hero .hbot{margin-top:-96px;padding-bottom:22px;z-index:3}
+.hero .hbot .ctas{flex-direction:row}.hero .hbot .btn{flex:1;padding:0 12px}
 .hero{padding-bottom:0}
 .tag{position:absolute;z-index:3;font:600 13px/1 var(--b);padding:10px 14px;border-radius:999px;display:flex;align-items:baseline;gap:5px;opacity:0;transform:scale(.4) rotate(-8deg)}
 .tag b{font:800 20px/1 var(--d)}
@@ -352,22 +353,14 @@ form input:focus,form select:focus,form textarea:focus{outline:none;border-color
   <h1 class="h1" id="rTag"></h1>
   <p class="hsub" id="rSub"></p>
  </div>
- <div class="hph" id="heroBg" data-steam="1">
-  <div class="tilt" id="tilt"><div class="slides" id="slides"></div><div class="glare" id="glare"></div></div>
-  <div class="kw" id="kw" aria-hidden="true"></div>
-  <button class="tag t1" id="rChip" type="button"></button>
-  <span class="tag t2"><b class="num">13</b> فرع</span>
-  <div class="segs" id="segs" aria-hidden="true"></div>
+ <div class="hph" id="heroBg" data-steam="1.6">
+  <img class="on" src="/img/dish/strips.webp" srcset="/img/dish/strips-m.webp 800w, /img/dish/strips.webp 1600w" sizes="(min-width:760px) 560px, 100vw" alt="وجبة ستربس من مطعم 360" fetchpriority="high" width="1600" height="1997" data-e="0.5,0.3,0.32">
  </div>
  <div class="hbot">
   <div class="ctas">
-   <a class="btn b-ink shine" href="#menu"><svg class="i"><use href="#bag"/></svg>اطلب الآن</a>
+   <a class="btn b-br shine" href="#menu"><svg class="i"><use href="#bag"/></svg>اطلب الآن</a>
    <a class="btn b-gh" href="#branches"><svg class="i"><use href="#pin"/></svg>أقرب فرع</a>
   </div>
-  <a class="spin" href="#best" aria-label="شوف الأكثر طلباً">
-   <svg class="ring" viewBox="0 0 112 112" aria-hidden="true"><defs><path id="cp" d="M56,56 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs><text><textPath href="#cp">ORDER NOW • 360 • ORDER NOW • 360 •</textPath></text></svg>
-   <span class="ar"><svg class="i"><use href="#arr"/></svg></span>
-  </a>
  </div>
 </section>
 
