@@ -13,6 +13,13 @@ window.SITE = {
   hero: "strips",
   feature: { id: "zn", line: 'قرمشة <span>ترضي مزاجك</span>' },
   cities: "بغداد · البصرة · الناصرية · النجف · الديوانية · العمارة",
+  reel: [ // صور الواجهة: تتبدل تلقائياً — w = الكلمة الكبيرة، id = الصنف اللي ينطلب
+    { img: "strips", w: "قرمشة", id: "s3", pos: "50% 60%", e: "0.5,0.3,0.3" },
+    { img: "zinger", w: "زنگر", id: "zn", pos: "50% 62%", e: "0.49,0.39,0.24" },
+    { img: "rizo", w: "ريزو", id: "rz", pos: "55% 50%" },
+    { img: "pizza", w: "بيتزا", id: "pv", pos: "50% 55%" },
+    { img: "lebanese", w: "برگر", id: "lb", pos: "30% 45%" }
+  ],
   story: { title: "ثلاث نكهات من الريزو", ids: ["rz", "rc", "rm"] },
   social: [ // followers = رقم احتياطي يتحدث تلقائياً من /api/stats
     { k: "instagram", n: "انستغرام", h: "@360restaurant.baghdad", u: "https://www.instagram.com/360restaurant.baghdad/", followers: 54800, c: "linear-gradient(45deg,#F9A825,#E1306C 55%,#7B3FE4)", i: "ig" }

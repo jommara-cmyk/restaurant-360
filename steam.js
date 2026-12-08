@@ -32,7 +32,7 @@
     let W = 0, H = 0, dpr = 1, on = false, raf = 0, last = 0, acc = 0;
     const P = [];
     const size = () => { dpr = Math.min(devicePixelRatio || 1, 1.5); W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; };
-    const active = () => [...box.querySelectorAll("img[data-e]")].find(i => i.classList.contains("on")) || box.querySelector("img[data-e]");
+    const active = () => { const on = box.querySelector("img.on"); if (on) return on.dataset.e ? on : null; return box.querySelector("img[data-e]"); };
     function emitters() {
       const img = active(); if (!img) return [];
       const r = imgRect(img, box);
