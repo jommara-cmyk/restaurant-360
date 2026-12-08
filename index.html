@@ -27,7 +27,7 @@ svg.i{width:20px;height:20px;flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:999px;border:0;font-family:Changa;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s}
 .btn:active{transform:scale(.96)}
 .bw{background:#fff;color:var(--ink)}.bk{background:var(--ink);color:#fff}.bo{background:var(--br);color:#fff}.by{background:var(--yel);color:var(--ink)}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.rv{opacity:0;transition:opacity .6s ease}.rv.in{opacity:1;transform:none}
 @media(min-width:720px){.w{padding-inline:28px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
@@ -66,17 +66,16 @@ svg.i{width:20px;height:20px;flex:none}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 62%,#FF9A5C 0,#ff9a5c00 70%);z-index:-1}
 .hero .bg360{position:absolute;inset:auto -6% -4% auto;font-family:Changa;font-weight:800;font-size:clamp(220px,62vw,520px);line-height:.8;color:#ffffff14;z-index:-1;direction:ltr}
 .hg{display:grid;gap:4px;padding-block:26px 34px}
-.ht h1{font-size:clamp(54px,15.5vw,112px);line-height:.92;transform:rotate(-3deg);transform-origin:right}
+.ht h1{font-size:clamp(46px,12.5vw,96px);line-height:.98}
 .ht h1 span{display:block;color:var(--ink)}
 .ht p{margin:18px 0 0;font-size:16.5px;max-width:30ch;color:#fff;opacity:.92}
-.hp{position:relative;min-height:330px;display:grid;place-items:center}
-.hp img{width:min(86%,420px);filter:drop-shadow(0 28px 30px #6b1f0099);animation:fl 5s ease-in-out infinite;transform-origin:center}
-@keyframes fl{50%{transform:translateY(-12px) rotate(-2deg)}}
+.hp{position:relative;height:300px;display:grid;place-items:center}
+.hp img{max-width:min(64%,300px);max-height:270px;object-fit:contain;filter:drop-shadow(0 22px 22px #6b1f0080)}
 .stk{position:absolute;background:var(--yel);color:var(--ink);font-family:Changa;font-weight:800;border-radius:16px;padding:8px 14px;box-shadow:0 10px 20px #7a2a0055;line-height:1.05;text-align:center}
-.s1{top:8%;inset-inline-start:2%;transform:rotate(-8deg);font-size:15px}.s1 b{display:block;font-size:30px}
-.s2{bottom:10%;inset-inline-end:0;transform:rotate(6deg);background:var(--ink);color:#fff;font-size:14px}.s2 b{display:block;font-size:24px;color:var(--yel)}
+.s1{top:10%;inset-inline-start:4%;transform:rotate(-4deg);font-size:15px}.s1 b{display:block;font-size:30px}
+.s2{bottom:10%;inset-inline-end:4%;transform:rotate(3deg);background:var(--ink);color:#fff;font-size:14px}.s2 b{display:block;font-size:24px;color:var(--yel)}
 .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-@media(min-width:860px){.hg{grid-template-columns:1.05fr .95fr;align-items:center;padding-block:56px 64px}.hp{min-height:480px}.ctas{display:flex}}
+@media(min-width:860px){.hg{grid-template-columns:1.05fr .95fr;align-items:center;padding-block:56px 64px}.hp{height:440px}.hp img{max-height:400px;max-width:80%}.ctas{display:flex}}
 .mq{background:var(--ink);color:#fff;overflow:hidden;padding-block:14px;white-space:nowrap}
 .mq div{display:inline-flex;gap:26px;animation:mq 26s linear infinite;font-family:Changa;font-weight:800;font-size:24px}
 .mq span{display:inline-flex;gap:26px;align-items:center}.mq i{font-style:normal;color:var(--br)}
@@ -97,7 +96,6 @@ svg.i{width:20px;height:20px;flex:none}
   <div class="ctas"><a class="btn bk" href="#menu"><svg class="i"><use href="#bag"/></svg>اطلب الآن</a><a class="btn bw" href="#branches"><svg class="i"><use href="#pin"/></svg>أقرب فرع</a></div>
  </div>
 </section>
-<div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
 <style>
 .sec{padding-top:46px}
@@ -108,10 +106,10 @@ svg.i{width:20px;height:20px;flex:none}
 .rail::-webkit-scrollbar{display:none}
 .pc{scroll-snap-align:start;position:relative;border-radius:28px;overflow:hidden;aspect-ratio:3/4;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;isolation:isolate;text-align:start;border:0}
 .pc:nth-child(4n+1){background:var(--br)}.pc:nth-child(4n+2){background:var(--red)}.pc:nth-child(4n+3){background:var(--ink)}.pc:nth-child(4n){background:var(--yel);color:var(--ink)}
-.pc h3{font-size:34px;line-height:.95;max-width:9ch}
-.pc .pi{position:absolute;inset:26% 6% 17% 6%;display:grid;place-items:center;z-index:-1}
+.pc h3{font-size:27px;line-height:1.05}
+.pc .pi{position:absolute;inset:30% 10% 19% 10%;display:grid;place-items:center;z-index:-1}
 .pc .pi img{max-height:100%;max-width:92%;object-fit:contain;filter:drop-shadow(0 18px 18px #0006);transition:transform .4s}
-.pc:hover .pi img{transform:scale(1.05) rotate(-2deg)}
+.pc:hover .pi img{transform:scale(1.03)}
 .pc .ft{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pc .pr{font-size:13px;opacity:.85}
 .pc button.add{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 14px #0004}
@@ -158,9 +156,9 @@ svg.i{width:20px;height:20px;flex:none}
 .band{margin-top:52px;background:var(--red);color:#fff;position:relative;overflow:hidden;isolation:isolate}
 .band::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff08 0 22px,transparent 22px 44px);z-index:-1}
 .band .w{display:grid;gap:10px;padding-block:36px;align-items:center}
-.band h2{font-size:clamp(44px,12vw,84px);line-height:.95;transform:rotate(-2deg)}
+.band h2{font-size:clamp(40px,11vw,76px);line-height:1}
 .band h2 span{color:var(--yel);display:block}
-.band img{width:min(90%,380px);justify-self:center;filter:drop-shadow(0 24px 24px #0007);transform:rotate(-6deg)}
+.band img{width:min(70%,320px);max-height:300px;object-fit:contain;justify-self:center;filter:drop-shadow(0 20px 20px #0006)}
 .band .btn{justify-self:start}
 @media(min-width:860px){.band .w{grid-template-columns:1fr 1fr}.band img{grid-row:span 2}}
 </style>

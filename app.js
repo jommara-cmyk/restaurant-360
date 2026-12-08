@@ -18,7 +18,6 @@ else $("#rStatus").textContent="توصيل واستلام من الفروع";
 $("#rTag").innerHTML=S.tag;$("#rSub").textContent=S.sub;
 $("#heroImg").src=cut(S.hero);
 $("#sBr").textContent=brN;$("#sPh").textContent=S.phone;
-const mq=`<span>${S.marquee.map(w=>`${esc(w)}<i>✦</i>`).join("")}</span>`;$("#mq").innerHTML=mq+mq;
 
 const ctl=(id,big)=>cart[id]?`<div class="qty"><button type="button" data-m="${id}" aria-label="إنقاص">−</button><span class="num">${cart[id]}</span><button type="button" data-p="${id}" aria-label="زيادة">+</button></div>`:`<button type="button" class="${big?"add":"pl"}" data-p="${id}" aria-label="أضف للسلة"><svg><use href="#plus"/></svg></button>`;
 const price=i=>i.p?`<span class="pr">${fmt(i.p)}</span>`:`<span class="pr na">السعر عند الطلب</span>`;
