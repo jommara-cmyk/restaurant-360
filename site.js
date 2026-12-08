@@ -1,10 +1,10 @@
 /* ================= محتوى المطعم — عدّل هنا فقط =================
    السعر p بالدينار العراقي، null = يظهر "السعر عند الطلب"
-   img = اسم صورة الطبق (img/dish/NAME.webp و NAME-sm.webp)                         */
+   img = اسم صورة الطبق (img/dish/NAME.webp و NAME-m.webp و NAME-s.webp)، pos = مكان الطبق بالصورة                         */
 window.SITE = {
   name: "مطعم 360",
-  tag: 'طعم يستاهل <span>التجربة.</span>',
-  sub: "ريزو، زنگر، برگر لحم وبيتزا — من مطبخ 360 لباب بيتك.",
+  tag: ["طعم", "يستاهل", "التجربة."],
+  sub: "ريزو، زنگر، برگر لحم وبيتزا — من مطبخ 360 لباب بيتك، أو استلمها من أقرب فرع.",
   about: "مطعم وجبات سريعة عراقي، 13 فرع في بغداد والبصرة والناصرية والنجف والديوانية والعمارة.",
   phone: "6465",
   whatsapp: "",            // رقم واتساب دولي بدون + مثل 9647XXXXXXXXX
@@ -12,21 +12,22 @@ window.SITE = {
   hours: null,             // مثال: {open:"11:00", close:"01:00"}
   hero: "strips",
   feature: { id: "zn", line: 'قرمشة <span>ترضي مزاجك</span>' },
-  marquee: ["ريزو", "زنگر", "ستربس", "برگر لحم", "فاهيتا", "بيتزا", "اتصل 6465"],
+  cities: "بغداد · البصرة · الناصرية · النجف · الديوانية · العمارة",
+  story: { title: "ثلاث نكهات من الريزو", ids: ["rz", "rc", "rm"] },
   social: [ // followers = رقم احتياطي يتحدث تلقائياً من /api/stats
     { k: "instagram", n: "انستغرام", h: "@360restaurant.baghdad", u: "https://www.instagram.com/360restaurant.baghdad/", followers: 54800, c: "linear-gradient(45deg,#F9A825,#E1306C 55%,#7B3FE4)", i: "ig" }
   ],
   cats: [["rizo", "ريزو", "Rizo"], ["chicken", "دجاج", "Chicken"], ["burger", "برگر", "Burgers"], ["pizza", "بيتزا", "Pizza"]],
   items: [
-    { id: "rz", cat: "rizo", n: "ريزو عادي", d: "رز متبّل ودجاج مقرمش بنكهة الريزو الكلاسيكية.", img: "rizo", p: null, top: 1 },
-    { id: "rc", cat: "rizo", n: "ريزو بالجبن", d: "الريزو مع صوص جبن يضيف نكهة ثانية.", img: "cheesy", p: null, top: 1 },
-    { id: "rm", cat: "rizo", n: "ريزو مكس", d: "نكهتين بوجبة وحدة.", img: "rizomix", p: null },
-    { id: "zn", cat: "chicken", n: "زنگر", d: "دجاج مقرمش بقرمشة ترضي مزاجك.", img: "zinger", p: null, top: 1 },
-    { id: "sm", cat: "chicken", n: "وجبة ستربس", d: "قطع دجاج طرية مع بطاطا وصوصات.", img: "strips", p: null, top: 1 },
-    { id: "fj", cat: "chicken", n: "فاهيتا دجاج", d: "دجاج متبّل بنكهة الفاهيتا على طريقة 360.", img: "fajita", p: null },
-    { id: "lb", cat: "burger", n: "برگر لحم لبناني", d: "برگر لحم بنكهة مميزة وتحضير يحچي عن الطعم.", img: "lebanese", p: null, top: 1 },
-    { id: "db", cat: "burger", n: "دبل برگر لحم", d: "طبقتين من اللحم.", img: "double", p: null },
-    { id: "pv", cat: "pizza", n: "بيتزا خضار", d: "خضار طازجة ومكونات متناسقة بكل قطعة.", img: "pizza", p: null }
+    { id: "rz", cat: "rizo", n: "ريزو عادي", d: "رز متبّل ودجاج مقرمش بنكهة الريزو الكلاسيكية.", img: "rizo", pos: "60% 62%", p: null, top: 1 },
+    { id: "rc", cat: "rizo", n: "ريزو بالجبن", d: "الريزو مع صوص جبن يضيف نكهة ثانية.", img: "cheesy", pos: "38% 62%", p: null, top: 1 },
+    { id: "rm", cat: "rizo", n: "ريزو مكس", d: "نكهتين بوجبة وحدة.", img: "rizomix", pos: "50% 62%", p: null },
+    { id: "zn", cat: "chicken", n: "زنگر", d: "دجاج مقرمش بقرمشة ترضي مزاجك.", img: "zinger", pos: "50% 48%", p: null, top: 1 },
+    { id: "sm", cat: "chicken", n: "وجبة ستربس", d: "قطع دجاج طرية مع بطاطا وصوصات.", img: "strips", pos: "48% 55%", p: null, top: 1 },
+    { id: "fj", cat: "chicken", n: "فاهيتا دجاج", d: "دجاج متبّل بنكهة الفاهيتا على طريقة 360.", img: "fajita", pos: "58% 45%", p: null },
+    { id: "lb", cat: "burger", n: "برگر لحم لبناني", d: "برگر لحم بنكهة مميزة وتحضير يحچي عن الطعم.", img: "lebanese", pos: "30% 38%", p: null, top: 1 },
+    { id: "db", cat: "burger", n: "دبل برگر لحم", d: "طبقتين من اللحم.", img: "double", pos: "40% 55%", p: null },
+    { id: "pv", cat: "pizza", n: "بيتزا خضار", d: "خضار طازجة ومكونات متناسقة بكل قطعة.", img: "pizza", pos: "50% 52%", p: null }
   ],
   branches: {
     "بغداد": ["اليرموك - الأربع شوارع", "حي الحسين", "العامرية - شارع العمل الشعبي", "الدورة - الميكانيك", "الحرية - شارع 30"],
