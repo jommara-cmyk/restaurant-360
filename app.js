@@ -153,8 +153,16 @@ function detail(id){
  open("#det");
 }
 let last=null;
-function open(s){last=document.activeElement;$(s).classList.add("on");document.body.style.overflow="hidden";$(s+" [data-close]").focus({preventScroll:true})}
-function close(){$$(".ov.on").forEach(o=>o.classList.remove("on"));document.body.style.overflow="";if(last)last.focus({preventScroll:true})}
+function open(s){const was=!!$(".ov.on");if(was)$$(".ov.on").forEach(o=>o.classList.remove("on"));else last=document.activeElement;const o=$(s),p=o.querySelector(".pn");p.style.transform="";p.scrollTop=0;o.classList.add("on");document.body.style.overflow="hidden";$(s+" [data-close]").focus({preventScroll:true});if(!was)try{history.pushState({sheet:1},"")}catch(e){}}
+function close(fromBack){if(!$(".ov.on"))return;$$(".ov.on").forEach(o=>{o.classList.remove("on");o.style.background="";o.querySelector(".pn").style.transform=""});document.body.style.overflow="";if(last)last.focus({preventScroll:true});if(!fromBack&&history.state&&history.state.sheet)try{history.back()}catch(e){}}
+/* phone back button closes the sheet instead of leaving the site */
+addEventListener("popstate",()=>close(true));
+/* drag the sheet down to close it */
+$$(".ov").forEach(o=>{const p=o.querySelector(".pn");let y0=null,dy=0,t0=0,drag=false;
+ p.addEventListener("touchstart",e=>{if(p.scrollTop>0&&!e.target.closest(".grab,.pt"))return;y0=e.touches[0].clientY;dy=0;t0=performance.now();drag=false},{passive:true});
+ p.addEventListener("touchmove",e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(!drag){if(dy>8&&(p.scrollTop<=0||e.target.closest(".grab,.pt"))){drag=true;p.style.transition="none"}else if(dy<0){y0=null;return}}if(drag){e.preventDefault();const d=Math.max(0,dy);p.style.transform=`translateY(${d}px)`;o.style.background=`rgba(22,17,13,${.5*Math.max(0,1-d/p.offsetHeight)})`}},{passive:false});
+ const end=()=>{if(y0==null)return;y0=null;if(!drag)return;drag=false;p.style.transition="";const v=dy/Math.max(1,performance.now()-t0);if(dy>p.offsetHeight*.22||v>.6){p.style.transform=`translateY(100%)`;setTimeout(()=>close(),220)}else{p.style.transform="";o.style.background=""}};
+ p.addEventListener("touchend",end);p.addEventListener("touchcancel",end);});
 function text(){const t=totals();return ["طلب جديد — "+S.name,...t.ids.map(k=>`• ${label(k)} × ${cart[k]}${unit(k)?" = "+fmt(unit(k)*cart[k]):""}`),t.sum?"المجموع: "+fmt(t.sum)+(t.priced?"":" + أصناف سعرها عند الطلب"):"",type==="d"?"توصيل":"استلام من الفرع","الاسم: "+$("#nm").value.trim(),"الهاتف: "+$("#ph").value.trim(),type==="d"?"العنوان: "+$("#ad").value.trim():"الفرع: "+$("#brs").value,$("#nt").value.trim()?"ملاحظات: "+$("#nt").value.trim():""].filter(Boolean).join("\n")}
 document.addEventListener("click",e=>{
  const fl=e.target.closest("[data-fl]");if(fl){stSet(+fl.dataset.fl);return}
