@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=v=>v.toLocaleString("ar-IQ")+" "+S.currency;
 const short=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,"")+"K":String(n);
-const ph=(k,sm)=>`/img/photo/${k}${sm?"-sm":""}.webp`, cut=k=>`/img/cut/${k}.webp`;
+const ph=(k,sm)=>`/img/dish/${k}${sm?"-sm":""}.webp`;
 const get=id=>S.items.find(i=>i.id===id);
 const brN=Object.values(S.branches).flat().length, cities=Object.keys(S.branches);
 let type="d",cart={},city=cities[0];
@@ -16,21 +16,21 @@ $("#rName").textContent=S.name;$("#rPhone").textContent=S.phone;$("#rCall").href
 if(S.hours){const t=s=>s.split(":").map(Number),[oh,om]=t(S.hours.open),[ch,cm]=t(S.hours.close),d=new Date(),m=d.getHours()*60+d.getMinutes(),o=oh*60+om,c=ch*60+cm,op=c>o?(m>=o&&m<c):(m>=o||m<c);$("#rStatus").textContent=op?"مفتوح الآن · يغلق "+S.hours.close:"مغلق · يفتح "+S.hours.open}
 else $("#rStatus").textContent="توصيل واستلام من الفروع";
 $("#rTag").innerHTML=S.tag;$("#rSub").textContent=S.sub;
-$("#heroImg").src=cut(S.hero);
+$("#heroImg").src=ph(S.hero);$("#heroImg").alt=(S.items.find(i=>i.img===S.hero)||{}).n||"";
 $("#sBr").textContent=brN;$("#sPh").textContent=S.phone;
 
 const ctl=(id,big)=>cart[id]?`<div class="qty"><button type="button" data-m="${id}" aria-label="إنقاص">−</button><span class="num">${cart[id]}</span><button type="button" data-p="${id}" aria-label="زيادة">+</button></div>`:`<button type="button" class="${big?"add":"pl"}" data-p="${id}" aria-label="أضف للسلة"><svg><use href="#plus"/></svg></button>`;
 const price=i=>i.p?`<span class="pr">${fmt(i.p)}</span>`:`<span class="pr na">السعر عند الطلب</span>`;
 
-$("#rail").innerHTML=S.items.filter(i=>i.top&&i.cut).map(i=>`<article class="pc" data-d="${i.id}" role="button" tabindex="0" aria-label="${esc(i.n)}"><h3>${esc(i.n)}</h3><div class="pi"><img src="${cut(i.cut)}" alt="" loading="lazy"></div><div class="ft"><span class="pr">${i.p?fmt(i.p):"السعر عند الطلب"}</span><span data-q="${i.id}" data-big="1">${ctl(i.id,1)}</span></div></article>`).join("");
+$("#rail").innerHTML=S.items.filter(i=>i.top).map(i=>`<article class="pc" data-d="${i.id}" role="button" tabindex="0" aria-label="${esc(i.n)}"><div class="pi"><img src="${ph(i.img)}" alt="" loading="lazy"></div><span class="tg">الأكثر طلباً</span><h3>${esc(i.n)}</h3><div class="ft"><span class="pr">${i.p?fmt(i.p):"السعر عند الطلب"}</span><span data-q="${i.id}" data-big="1">${ctl(i.id,1)}</span></div></article>`).join("");
 
 $("#chips").innerHTML=S.cats.map(([k,a])=>`<button class="chip" data-go="${k}">${a}</button>`).join("");
-$("#menu").innerHTML=S.cats.map(([k,a,e])=>`<section class="cat" id="c-${k}" aria-label="${a}"><h3>${a}<small>${e}</small></h3><div class="list">${S.items.filter(i=>i.cat===k).map(i=>`<article class="row"><button class="th" data-d="${i.id}" aria-label="${esc(i.n)}"><img src="${ph(i.photo,1)}" alt="${esc(i.n)}" loading="lazy" width="100" height="100"></button><div class="tx"><b>${esc(i.n)}</b><p>${esc(i.d)}</p><div class="ft">${price(i)}<span data-q="${i.id}">${ctl(i.id)}</span></div></div></article>`).join("")}</div></section>`).join("");
+$("#menu").innerHTML=S.cats.map(([k,a,e])=>`<section class="cat" id="c-${k}" aria-label="${a}"><h3>${a}<small>${e}</small></h3><div class="list">${S.items.filter(i=>i.cat===k).map(i=>`<article class="row"><button class="th" data-d="${i.id}" aria-label="${esc(i.n)}"><img src="${ph(i.img,1)}" alt="${esc(i.n)}" loading="lazy" width="100" height="100"></button><div class="tx"><b>${esc(i.n)}</b><p>${esc(i.d)}</p><div class="ft">${price(i)}<span data-q="${i.id}">${ctl(i.id)}</span></div></div></article>`).join("")}</div></section>`).join("");
 const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const k=x.target.id.slice(2);$$("#chips .chip").forEach(c=>c.setAttribute("aria-current",c.dataset.go===k));const a=$(`.chip[data-go="${k}"]`);a&&a.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}}),{rootMargin:"-45% 0px -50% 0px"});
 $$(".cat").forEach(s=>spy.observe(s));
 
 const F=get(S.feature.id);
-$("#ft").innerHTML=S.feature.line;$("#bandImg").src=cut(F.cut);$("#bandImg").alt=F.n;$("#bandBtn").dataset.p=F.id;$("#bandBtn").textContent="أضف "+F.n+" للسلة";
+$("#ft").innerHTML=S.feature.line;$("#bandImg").src=ph(F.img);$("#bandImg").alt=F.n;$("#bandBtn").dataset.p=F.id;$("#bandBtn").textContent="أضف "+F.n+" للسلة";
 
 function social(){
  $("#soc").innerHTML=S.social.map(s=>`<a class="sc" href="${s.u}" target="_blank" rel="noopener"><span class="ic" style="background:${s.c}"><svg><use href="#${s.i}"/></svg></span><span class="t"><b>${s.n}</b><small class="num">${esc(s.h)}</small></span><span class="c"><b class="num dp">${s.followers?short(s.followers):"—"}</b><small>متابع</small></span></a>`).join("");
@@ -57,14 +57,14 @@ function render(bump){
  $("#bc").textContent=t.n===1?"صنف واحد":t.n+" أصناف";
  $("#bs").textContent=t.priced&&t.n?fmt(t.sum):"السعر يتأكد عند الطلب";
  $$("[data-q]").forEach(e=>e.innerHTML=ctl(e.dataset.q,e.dataset.big));
- $("#lines").innerHTML=t.ids.map(k=>{const i=get(k);return `<div class="ln"><img src="${ph(i.photo,1)}" alt=""><div class="t"><b>${esc(i.n)}</b><small>${i.p?fmt(i.p*cart[k]):"السعر عند الطلب"}</small></div>${ctl(k)}</div>`}).join("")||`<p style="color:var(--mut)">السلة فارغة.</p>`;
+ $("#lines").innerHTML=t.ids.map(k=>{const i=get(k);return `<div class="ln"><img src="${ph(i.img,1)}" alt=""><div class="t"><b>${esc(i.n)}</b><small>${i.p?fmt(i.p*cart[k]):"السعر عند الطلب"}</small></div>${ctl(k)}</div>`}).join("")||`<p style="color:var(--mut)">السلة فارغة.</p>`;
  $("#tot").innerHTML=t.n&&t.priced?`<span>المجموع</span><span>${fmt(t.sum)}</span>`:"";
  $("#acts").innerHTML=(S.whatsapp?`<button type="submit" class="btn wab" data-a="wa"><svg class="i"><use href="#wa"/></svg>أرسل الطلب على واتساب</button>`:"")+`<button type="submit" class="btn bo" data-a="cl"><svg class="i"><use href="#ph"/></svg>اتصل وأكّد · <span class="num">${S.phone}</span></button><button type="submit" class="btn cpb" data-a="cp">نسخ نص الطلب</button><p class="msg" id="msg"></p>`;
  save();
 }
 function detail(id){
  const i=get(id);
- $("#detp").innerHTML=`<div class="grab"></div><div class="pt"><h2 id="dn">${esc(i.n)}</h2><button class="x" data-close aria-label="إغلاق">×</button></div><div class="dimg"><img src="${ph(i.photo)}" alt="${esc(i.n)}"></div><p class="dd">${esc(i.d)}</p><div class="dft">${price(i)}<span data-q="${i.id}">${ctl(i.id)}</span></div>`;
+ $("#detp").innerHTML=`<div class="grab"></div><div class="pt"><h2 id="dn">${esc(i.n)}</h2><button class="x" data-close aria-label="إغلاق">×</button></div><div class="dimg"><img src="${ph(i.img)}" alt="${esc(i.n)}"></div><p class="dd">${esc(i.d)}</p><div class="dft">${price(i)}<span data-q="${i.id}">${ctl(i.id)}</span></div>`;
  open("#det");
 }
 let last=null;
