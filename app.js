@@ -75,9 +75,9 @@ $("#ft").innerHTML=S.feature.line;$("#bandImg").src=ph(F.img);$("#bandImg").alt=
 
 /* social */
 function social(){
- $("#soc").innerHTML=S.social.map(s=>`<a class="sc rv" href="${s.u}" target="_blank" rel="noopener"><span class="ic" style="background:${s.c}"><svg><use href="#${s.i}"/></svg></span><span class="t"><b>${s.n}</b><small class="num">${esc(s.h)}</small></span><span class="c"><b class="num">${s.followers?short(s.followers):"—"}</b><small>متابع</small></span></a>`).join("");
+ $("#soc").innerHTML=S.social.map(s=>`<a class="sc rv" href="${s.u}" target="_blank" rel="noopener"><span class="ic" style="background:${s.c}"><svg><use href="#${s.i}"/></svg></span><span class="t"><b>${s.n}</b><small class="num">${esc(s.h)}</small></span><span class="c"><b class="num" ${s.followers>=1e3?`data-count="${(s.followers/1e3).toFixed(1)}" data-suf="K"`:""}>${s.followers?short(s.followers):"—"}</b><small>متابع</small></span></a>`).join("");
  $("#fSoc").innerHTML=S.social.map(s=>`<a class="s" href="${s.u}" target="_blank" rel="noopener" aria-label="${s.n}"><svg class="i"><use href="#${s.i}"/></svg></a>`).join("");
- $$("#soc .rv").forEach(el=>io.observe(el));
+ $$("#soc .rv").forEach(el=>io.observe(el));if(typeof cio!=="undefined")$$("#soc [data-count]").forEach(el=>cio.observe(el));
 }
 fetch("/api/stats").then(r=>r.ok?r.json():{}).then(j=>{let ch=0;for(const s of S.social)if(j[s.k]&&j[s.k].followers){s.followers=j[s.k].followers;ch=1}if(ch){social();if(ig)setF(ig.followers);$("#updAt").textContent="الأرقام تتحدث تلقائياً"}}).catch(()=>{});
 
@@ -125,7 +125,7 @@ function close(){$$(".ov.on").forEach(o=>o.classList.remove("on"));document.body
 function text(){const t=totals();return ["طلب جديد — "+S.name,...t.ids.map(k=>`• ${label(k)} × ${cart[k]}${unit(k)?" = "+fmt(unit(k)*cart[k]):""}`),t.sum?"المجموع: "+fmt(t.sum)+(t.priced?"":" + أصناف سعرها عند الطلب"):"",type==="d"?"توصيل":"استلام من الفرع","الاسم: "+$("#nm").value.trim(),"الهاتف: "+$("#ph").value.trim(),type==="d"?"العنوان: "+$("#ad").value.trim():"الفرع: "+$("#brs").value,$("#nt").value.trim()?"ملاحظات: "+$("#nt").value.trim():""].filter(Boolean).join("\n")}
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-p],[data-m],[data-go],[data-city],[data-d],[data-close],[data-t]");if(!b)return;
- if(b.dataset.p){e.preventDefault();e.stopPropagation();const id=b.dataset.p,isNew=!cart[id];cart[id]=(cart[id]||0)+1;if(isNew||!b.closest(".ov"))fly(b,id);render(1);return}
+ if(b.dataset.p){e.preventDefault();e.stopPropagation();const bb=b;setTimeout(()=>{const nb=document.querySelector(`[data-q="${bb.dataset.p}"] .qty .num`);nb&&nb.classList.add("tap")},0);const id=b.dataset.p,isNew=!cart[id];cart[id]=(cart[id]||0)+1;if(isNew||!b.closest(".ov"))fly(b,id);render(1);return}
  if(b.dataset.m){e.stopPropagation();const k=b.dataset.m;cart[k]--;if(cart[k]<=0)delete cart[k];render();return}
  if(b.dataset.go){$("#c-"+b.dataset.go).scrollIntoView({behavior:"smooth"});return}
  if(b.dataset.city){city=b.dataset.city;branches();return}
@@ -151,15 +151,15 @@ $("#form").addEventListener("submit",async e=>{
 
 /* reveals + counters */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
-$$(".rv,.clip,.rw").forEach(el=>io.observe(el));
-social();
-const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);const el=x.target,to=parseFloat(el.dataset.count),dec=String(el.dataset.count).includes(".")?1:0,suf=el.dataset.suf||"";if(RM){el.textContent=to.toFixed(dec)+suf;return}const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1400),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec)+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+$$(".rv,.clip,.rw,.rail").forEach(el=>io.observe(el));$$(".pc").forEach((c,n)=>c.style.transitionDelay=(n*.08)+"s");
+var cio;social();
+cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);const el=x.target,to=parseFloat(el.dataset.count),dec=String(el.dataset.count).includes(".")?1:0,suf=el.dataset.suf||"";if(RM){el.textContent=to.toFixed(dec)+suf;return}const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1400),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec)+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
 $$("[data-count]").forEach(el=>cio.observe(el));
 
 /* scroll: header state, hero + band parallax, story */
-const hd=$("#hd"),hb=$("#heroBg"),bi=$("#bandIm"),band=$("#band");let tick=0;
+const hd=$("#hd"),hb=$("#heroBg img"),bi=$("#bandIm"),band=$("#band");let tick=0;
 function onScroll(){tick=0;const y=scrollY;hd.classList.toggle("s",y>40);
- if(!RM){if(y<innerHeight*1.2&&innerWidth<760)hb.style.transform=`translateY(${y*.35}px)`;const r=band.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height/2-innerHeight/2)/innerHeight;bi.style.transform=`translateY(${p*-12}%)`}}
+ if(!RM){if(y<innerHeight*1.4&&hb.getAnimations().every(x=>x.playState!=="running"))hb.style.transform=`translateY(${y*.06}px) scale(${1+y*.00012})`;const r=band.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height/2-innerHeight/2)/innerHeight;bi.style.transform=`translateY(${p*-12}%)`}}
  storyFx()}
 addEventListener("scroll",()=>{if(!tick){tick=1;requestAnimationFrame(onScroll)}},{passive:true});
 onScroll();render();

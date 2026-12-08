@@ -19,7 +19,7 @@ window.SITE = {
   ],
   cats: [["rizo", "ريزو", "Rizo"], ["sand", "سندويشات", "Sandwiches"], ["strips", "ستربس", "Strips"], ["kfc", "كنتاكي", "Fried chicken"], ["wings", "أجنحة", "Wings"], ["burger", "برگر", "Burgers"], ["pizza", "بيتزا", "Pizza"], ["kids", "أطفال", "Kids"]],
   items: [
-    { id: "rz", cat: "rizo", n: "ريزو عادي", d: "رز متبّل ودجاج مقرمش بصوص الريزو الكلاسيكي.", img: "rizo", e: "0.62,0.56,0.45", pos: "60% 62%", p: null, top: 1 },
+    { id: "rz", cat: "rizo", n: "ريزو عادي", d: "رز متبّل ودجاج مقرمش بصوص الريزو الكلاسيكي.", img: "rizo", e: "0.55,0.34,0.5", pos: "55% 50%", p: null, top: 1 },
     { id: "rc", cat: "rizo", n: "ريزو بالجبن", d: "الريزو مع صوص جبن يضيف نكهة ثانية.", img: "cheesy", e: "0.38,0.58,0.45", pos: "38% 62%", p: null, top: 1 },
     { id: "rm", cat: "rizo", n: "ريزو مكس", d: "صوص الريزو وصوص الجبن بوجبة وحدة.", img: "rizomix", e: "0.5,0.56,0.45", pos: "50% 62%", p: null },
 
