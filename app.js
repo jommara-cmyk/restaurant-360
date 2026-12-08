@@ -47,21 +47,26 @@ function railFx(){
 }
 rail.addEventListener("scroll",()=>requestAnimationFrame(railFx),{passive:true});railFx();
 
-/* sticky rizo story */
-const ST=S.story,stI=ST.ids.map(get);
-$("#stT").textContent=ST.title;
-$("#stF2").insertAdjacentHTML("afterbegin",stI.map((i,n)=>`<img ${src(i)} alt="${esc(i.n)}" data-e="${i.e||"0.5,0.55,0.4"}" ${n?'loading="lazy"':""}>`).join(""));
-$("#stD").innerHTML=stI.map(()=>"<i></i>").join("");
-let stCur=-1;
+/* rizo flavour switcher: auto-plays, tap a tab or swipe the photo */
+const ST=S.story,stI=ST.ids.map(get),DUR=4200;
+$("#stF2").innerHTML=stI.map((i,n)=>`<img ${src(i)} alt="${esc(i.n)}" ${n?'loading="lazy"':""}>`).join("");
+$("#stD").innerHTML=stI.map((i,n)=>`<button class="ftab" role="tab" data-fl="${n}" aria-selected="false">${esc(i.n.replace("ريزو ",""))}<i></i></button>`).join("");
+let stCur=-1,stTimer=0,stVis=false;
 function stSet(n){
- if(n===stCur)return;const first=stCur<0;stCur=n;const i=stI[n];
- $$("#stF2 img").forEach((im,k)=>im.classList.toggle("on",k===n));
- $$("#stD i").forEach((d,k)=>d.classList.toggle("on",k===n));
+ n=(n+stI.length)%stI.length;const first=stCur<0,prev=stCur;stCur=n;const i=stI[n];
+ $$("#stF2 img").forEach((im,k)=>{im.classList.toggle("on",k===n);im.classList.toggle("out",k===prev&&k!==n)});
+ $$("#stD .ftab").forEach((t,k)=>{t.setAttribute("aria-selected",k===n);const bar=t.querySelector("i");bar.style.animation="none";void bar.offsetWidth;bar.style.animation=""});
  const x=$("#stX");const put=()=>{$("#stN").textContent=i.n;$("#stP").textContent=i.d;$("#stA").innerHTML=ctlI(i,"o");x.classList.remove("sw")};
- if(first||RM)put();else{x.classList.add("sw");setTimeout(put,260)}
+ if(first||RM)put();else{x.classList.add("sw");setTimeout(put,240)}
+ clearTimeout(stTimer);if(stVis&&!RM)stTimer=setTimeout(()=>stSet(stCur+1),DUR);
 }
-const story=$("#story");
-function storyFx(){const r=story.getBoundingClientRect(),p=Math.min(.999,Math.max(0,-r.top/(r.height-innerHeight)));stSet(Math.floor(p*stI.length))}
+document.documentElement.style.setProperty("--dur",DUR+"ms");
+new IntersectionObserver(es=>{stVis=es[0].isIntersecting;$("#story").classList.toggle("pause",!stVis);clearTimeout(stTimer);if(stVis&&!RM)stTimer=setTimeout(()=>stSet(stCur+1),DUR)},{threshold:.35}).observe($("#story"));
+let tx0=null;const fr=$("#stF2");
+fr.addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});
+fr.addEventListener("touchend",e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(dx)>40)stSet(stCur+(dx>0?1:-1))});
+fr.addEventListener("click",()=>stSet(stCur+1));
+stSet(0);
 
 /* menu */
 $("#chips").innerHTML=S.cats.map(([k,a])=>`<button class="chip" data-go="${k}">${a}</button>`).join("");
@@ -124,6 +129,7 @@ function open(s){last=document.activeElement;$(s).classList.add("on");document.b
 function close(){$$(".ov.on").forEach(o=>o.classList.remove("on"));document.body.style.overflow="";if(last)last.focus({preventScroll:true})}
 function text(){const t=totals();return ["طلب جديد — "+S.name,...t.ids.map(k=>`• ${label(k)} × ${cart[k]}${unit(k)?" = "+fmt(unit(k)*cart[k]):""}`),t.sum?"المجموع: "+fmt(t.sum)+(t.priced?"":" + أصناف سعرها عند الطلب"):"",type==="d"?"توصيل":"استلام من الفرع","الاسم: "+$("#nm").value.trim(),"الهاتف: "+$("#ph").value.trim(),type==="d"?"العنوان: "+$("#ad").value.trim():"الفرع: "+$("#brs").value,$("#nt").value.trim()?"ملاحظات: "+$("#nt").value.trim():""].filter(Boolean).join("\n")}
 document.addEventListener("click",e=>{
+ const fl=e.target.closest("[data-fl]");if(fl){stSet(+fl.dataset.fl);return}
  const b=e.target.closest("[data-p],[data-m],[data-go],[data-city],[data-d],[data-close],[data-t]");if(!b)return;
  if(b.dataset.p){e.preventDefault();e.stopPropagation();const bb=b;setTimeout(()=>{const nb=document.querySelector(`[data-q="${bb.dataset.p}"] .qty .num`);nb&&nb.classList.add("tap")},0);const id=b.dataset.p,isNew=!cart[id];cart[id]=(cart[id]||0)+1;if(isNew||!b.closest(".ov"))fly(b,id);render(1);return}
  if(b.dataset.m){e.stopPropagation();const k=b.dataset.m;cart[k]--;if(cart[k]<=0)delete cart[k];render();return}
@@ -157,10 +163,10 @@ cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.
 $$("[data-count]").forEach(el=>cio.observe(el));
 
 /* scroll: header state, hero + band parallax, story */
-const hd=$("#hd"),hb=$("#heroBg img"),bi=$("#bandIm"),band=$("#band");let tick=0;
+const hd=$("#hd"),hb=$("#heroBg img"),bn3=$(".bgnum"),bi=$("#bandIm"),band=$("#band");let tick=0;
 function onScroll(){tick=0;const y=scrollY;hd.classList.toggle("s",y>40);
- if(!RM){if(y<innerHeight*1.4&&hb.getAnimations().every(x=>x.playState!=="running"))hb.style.transform=`translateY(${y*.06}px) scale(${1+y*.00012})`;const r=band.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height/2-innerHeight/2)/innerHeight;bi.style.transform=`translateY(${p*-12}%)`}}
- storyFx()}
+ if(!RM){if(y<innerHeight*1.4){if(hb.getAnimations().every(x=>x.playState!=="running"))hb.style.transform=`translateY(${y*-.05}px) scale(${1+y*.00015})`;bn3.style.translate=`0 ${y*.3}px`;bn3.style.rotate=`${y*-.012}deg`}const r=band.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height/2-innerHeight/2)/innerHeight;bi.style.transform=`translateY(${p*-12}%)`}}
+}
 addEventListener("scroll",()=>{if(!tick){tick=1;requestAnimationFrame(onScroll)}},{passive:true});
 onScroll();render();
 }
