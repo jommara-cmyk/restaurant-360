@@ -37,12 +37,12 @@ const opts=i=>`<div class="ops">${i.opts.map((o,k)=>`<div class="op"><span>${esc
 
 /* best-sellers rail */
 const top=S.items.filter(i=>i.top);
-$("#rail").innerHTML=top.map((i,n)=>`<article class="pc" data-d="${i.id}" role="button" tabindex="0" aria-label="${esc(i.n)}"><div class="im"><img ${src(i,"m")} alt="" loading="lazy"></div><span class="no num">${String(n+1).padStart(2,"0")}</span><div class="bt"><h3>${esc(i.n)}<small>${from(i)}</small></h3>${ctlI(i)}</div></article>`).join("");
+$("#rail").innerHTML=top.map((i,n)=>`<article class="pc" data-d="${i.id}" role="button" tabindex="0" aria-label="${esc(i.n)}"><div class="im"><img ${src(i,"m")} alt="" loading="lazy"></div><div class="bt"><h3>${esc(i.n)}<small>${from(i)}</small></h3>${ctlI(i)}</div></article>`).join("");
 const rail=$("#rail"),cards=$$(".pc");
 function railFx(){
  const r=rail.getBoundingClientRect(),mid=r.left+r.width/2;let best=0,bd=1e9;
  cards.forEach((c,n)=>{const b=c.getBoundingClientRect(),off=(b.left+b.width/2-mid)/r.width;if(!RM)c.firstElementChild.style.transform=`translateX(${off*-14}%)`;const d=Math.abs(off);if(d<bd){bd=d;best=n}});
- $("#rIx").textContent=String(best+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0");
+
  const max=rail.scrollWidth-rail.clientWidth,p=max?Math.abs(rail.scrollLeft)/max:0;$("#rProg").style.width=(20+p*80)+"%";
 }
 rail.addEventListener("scroll",()=>requestAnimationFrame(railFx),{passive:true});railFx();
@@ -165,7 +165,7 @@ $("#form").addEventListener("submit",async e=>{
 
 /* reveals + counters */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
-$$(".rv,.clip,.rw,.rail").forEach(el=>io.observe(el));$$(".pc").forEach((c,n)=>c.style.transitionDelay=(n*.08)+"s");
+$$(".rv,.clip,.cat,.rail").forEach(el=>io.observe(el));$$(".pc").forEach((c,n)=>c.style.transitionDelay=([0,60,110,150,180][n]??200)+"ms");
 var cio;social();
 cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);const el=x.target,to=parseFloat(el.dataset.count),dec=String(el.dataset.count).includes(".")?1:0,suf=el.dataset.suf||"";if(RM){el.textContent=to.toFixed(dec)+suf;return}const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1400),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec)+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
 $$("[data-count]").forEach(el=>cio.observe(el));
